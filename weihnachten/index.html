@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weihnachten · Різдво</title>
+  <style>
+    :root { --gold:#ffd36b; --cream:#fff8e6; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; height:100%; overflow:hidden; background:#081a3a; }
+    body { font-family: Georgia, 'Times New Roman', serif; color:var(--cream); }
+    .scene { position:relative; height:100%; min-height:560px; isolation:isolate; overflow:hidden; background:#0a1e42; }
+    .photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:-4; filter:saturate(1.05) contrast(1.04); }
+    .shade { position:absolute; inset:0; z-index:-3; background:radial-gradient(circle at 21% 28%,rgba(71,130,220,.22),transparent 30%),linear-gradient(105deg,rgba(3,14,39,.7) 0%,rgba(4,12,30,.12) 48%,rgba(4,10,26,.38) 100%); }
+    .scene::after { content:''; position:absolute; inset:0; z-index:5; pointer-events:none; box-shadow:inset 0 0 130px rgba(2,8,24,.56), inset 0 -45px 90px rgba(2,8,24,.24); }
+    .clouds { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+    .cloud { position:absolute; width:28vw; min-width:260px; height:62px; border-radius:50%; filter:blur(11px); opacity:.21; background:#b9c9de; box-shadow:70px 10px 0 18px #b9c9de, 150px -10px 0 4px #b9c9de, 210px 15px 0 20px #b9c9de; animation: drift 48s linear infinite; }
+    .cloud.one { top:15%; left:-35%; }
+    .cloud.two { top:31%; left:-48%; transform:scale(.72); opacity:.14; animation-duration:68s; animation-delay:-18s; }
+    .cloud.three { top:9%; left:-55%; transform:scale(.48); opacity:.13; animation-duration:82s; animation-delay:-36s; }
+    @keyframes drift { from { translate:0 0; } to { translate:145vw 0; } }
+    .snow { position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.72; background-image:radial-gradient(2px 2px at 10% 20%,#fff 60%,transparent 65%),radial-gradient(3px 3px at 30% 80%,#fff 60%,transparent 65%),radial-gradient(2px 2px at 65% 35%,#fff 60%,transparent 65%),radial-gradient(3px 3px at 90% 65%,#fff 60%,transparent 65%); background-size:240px 220px,310px 280px,190px 250px,280px 320px; animation:snowfall 18s linear infinite; }
+    @keyframes snowfall { to { background-position:80px 220px,-100px 280px,60px 250px,-80px 320px; } }
+    .village { position:absolute; left:12%; bottom:24%; width:28%; height:12%; z-index:1; opacity:.8; filter:blur(.3px); }
+    .village i { position:absolute; bottom:0; width:clamp(24px,3vw,48px); height:clamp(15px,2vw,28px); background:#102344; border-radius:2px; box-shadow:0 0 0 1px rgba(8,19,42,.35); }
+    .village i::before { content:''; position:absolute; left:-5px; top:-10px; width:0; height:0; border-left:calc(clamp(24px,3vw,48px) / 2 + 5px) solid transparent; border-right:calc(clamp(24px,3vw,48px) / 2 + 5px) solid transparent; border-bottom:14px solid #0b1c39; }
+    .village i::after { content:''; position:absolute; left:35%; top:45%; width:5px; height:6px; background:#ffd36b; box-shadow:0 0 7px 2px rgba(255,211,107,.8); }
+    .village i:nth-child(1){left:2%;bottom:8%;transform:scale(.7)} .village i:nth-child(2){left:23%;bottom:0;transform:scale(1.15)} .village i:nth-child(3){left:47%;bottom:15%;transform:scale(.8)} .village i:nth-child(4){left:70%;bottom:4%;transform:scale(.58)} .village i:nth-child(5){left:88%;bottom:20%;transform:scale(.7)}
+    .content { position:absolute; left:clamp(24px,7vw,100px); top:clamp(28px,13vh,140px); max-width:490px; z-index:3; text-shadow:0 3px 24px #061026; }
+    h1 { margin:0 0 .18em; font-size:clamp(48px,7.4vw,108px); line-height:.84; font-weight:400; letter-spacing:-.045em; }
+    h1 span { display:block; font-size:.36em; line-height:1.1; letter-spacing:.12em; margin-top:.5em; color:#dcecff; font-style:italic; }
+    p { max-width:300px; margin:27px 0 0; padding-left:17px; border-left:2px solid rgba(224,238,255,.62); font-size:clamp(15px,1.5vw,19px); line-height:1.45; color:#e7f0ff; }
+    .signature { position:absolute; bottom:25px; left:clamp(24px,7vw,100px); z-index:3; font:12px Arial,sans-serif; letter-spacing:.08em; color:rgba(255,248,230,.72); }
+    @media (max-width:700px){ .content{top:8%;} p{max-width:270px} }
+  </style>
+</head>
+<body>
+  <main class="scene" aria-label="Різдвяна українська зимова сцена">
+    <img class="photo" src="christmas-ukraine.png" alt="Засніжена українська хата з різдвяними вогниками" />
+    <div class="shade"></div>
+    <div class="clouds" aria-hidden="true"><i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i></div>
+    <div class="snow" aria-hidden="true"></div>
+    <section class="content"><h1>Тепло<br>дому<span>у зимовій тиші</span></h1><p>Світло, що збирає близьких разом. Веселих свят!</p></section>
+    <div class="signature">Українське Різдво · 2026</div>
+  </main>
+  <script>
+    let wakeLock;
+    async function keepAwake() {
+      try {
+        if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+      } catch (_) {}
+    }
+    keepAwake();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') keepAwake();
+    });
+  </script>
+</body>
+</html>
